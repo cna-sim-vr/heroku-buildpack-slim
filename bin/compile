@@ -1,0 +1,13 @@
+#!/bin/sh
+# $1 = build dir (= the slug contents on Heroku).
+# Removes build-time-only artifacts left by earlier buildpacks.
+# Requires release-mode: the app must run from _build/prod/rel/<app>
+# (see the repo's ./compile hook), which bundles its own ERTS and beams.
+set -e
+BUILD_DIR="${1:-/app}"
+cd "$BUILD_DIR"
+echo "-----> Slimming slug (release-mode cleanup)"
+du -sh .platform_tools .hex .mix deps _build/prod/lib test assets/node_modules 2>/dev/null || true
+rm -rf .platform_tools .hex .mix deps test assets/node_modules _build/prod/lib
+echo "       done"
+exit 0

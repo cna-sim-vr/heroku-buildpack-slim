@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs last in the buildpack chain; always applies.
+echo "slug-slim"
+exit 0
